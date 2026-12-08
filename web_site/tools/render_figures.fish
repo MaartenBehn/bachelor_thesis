@@ -5,7 +5,9 @@
 # and are compiled to one auto-sized SVG per page, then copied under
 # descriptive file names used by index.shtml.
 
-set -l dir (realpath (dirname (status --current-filename)))
+set -l tools_dir (realpath (dirname (status --current-filename)))
+set -l dir (realpath "$tools_dir/..")
+set -l src "$dir/src"
 set -l out /tmp/opencode/cgvr-figures
 
 if not command -q typst
@@ -15,14 +17,14 @@ end
 
 mkdir -p "$out"
 
-typst compile --format svg "$dir/render_figures.typ" "$out/page-{p}.svg"
+typst compile --root "$dir" --format svg "$tools_dir/render_figures.typ" "$out/page-{p}.svg"
 or exit 1
 
-cp "$out/page-1.svg" "$dir/plot_cave.svg"
-cp "$out/page-2.svg" "$dir/plot_island.svg"
-cp "$out/page-3.svg" "$dir/plot_overhead.svg"
+cp "$out/page-1.svg" "$src/plot_cave.svg"
+cp "$out/page-2.svg" "$src/plot_island.svg"
+cp "$out/page-3.svg" "$src/plot_overhead.svg"
 
-echo "Figuren nach $dir geschrieben:"
+echo "Figuren nach $src geschrieben:"
 for name in plot_cave.svg plot_island.svg plot_overhead.svg
     echo "  $name"
 end

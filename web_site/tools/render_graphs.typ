@@ -17,7 +17,7 @@
 
 // ---------------------------------------------- cave graph (A, B, C markers)
 #{
-  image("cave_graph.png", width: 100%)
+  image("../src/cave_graph.png", width: 100%)
   place_marker(dx: 1.7cm, dy: 1.4cm, [A])
   place_marker(dx: 8.3cm, dy: 0.6cm, [B])
   place_marker(dx: 11.8cm, dy: 0.4cm, [C])
@@ -27,7 +27,7 @@
 
 // ------------------------------------------- island graph (A, B, C, D markers)
 #{
-  image("full_graph.png", width: 100%)
+  image("../src/full_graph.png", width: 100%)
   place_marker(dx: 0.3cm, dy: 2.3cm, [A])
   place_marker(dx: 5.3cm, dy: 0.6cm, [B])
   place_marker(dx: 4.7cm, dy: 2.6cm, [C])
