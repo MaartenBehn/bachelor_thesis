@@ -11,9 +11,27 @@ import mimetypes
 import os
 import posixpath
 import re
+import shutil
 import sys
+import tempfile
+import urllib.request
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import unquote, urlparse
+
+DEFAULT_REMOTE = "https://cgvr.cs.uni-bremen.de"
+
+SHARED_FILES = [
+    "inc/div_head.shtml",
+    "inc/div_header.shtml",
+    "inc/div_menu.shtml",
+    "inc/div_license.shtml",
+    "inc/div_footer.html",
+    "inc/style.css",
+    "inc/mail_decrypt.js",
+    "img/cgvr-v5.webp",
+    "img/logo_ub.webp",
+    "img/logo-tzi.webp",
+]
 
 SSI_RE = re.compile(r"<!--#(include|set|echo|config)\b(.*?)-->", re.IGNORECASE | re.DOTALL)
 ATTR_RE = re.compile(r"(\w+)\s*=\s*\"([^\"]*)\"", re.DOTALL)
@@ -94,6 +112,46 @@ def expand_ssi(text, current_dir, ctx, depth=0):
 def content_type(path):
     ext = os.path.splitext(path)[1].lower()
     return TYPES.get(ext) or mimetypes.guess_type(path)[0] or "application/octet-stream"
+
+
+def writable_dir(path):
+    try:
+        os.makedirs(path, exist_ok=True)
+        probe = os.path.join(path, ".write-test")
+        with open(probe, "w", encoding="utf-8"):
+            pass
+        os.remove(probe)
+        return True
+    except OSError:
+        return False
+
+
+def ensure_shared(shared, remote):
+    """Download the CGVR layout files into the shared cache if missing."""
+    if not writable_dir(shared):
+        shared = tempfile.mkdtemp(prefix="cgvr-web-")
+
+    for rel in SHARED_FILES:
+        dest = os.path.join(shared, rel)
+        if os.path.isfile(dest):
+            continue
+
+        os.makedirs(os.path.dirname(dest), exist_ok=True)
+        tmp = dest + ".part"
+        url = remote.rstrip("/") + "/" + rel
+        try:
+            with urllib.request.urlopen(url, timeout=20) as response, open(tmp, "wb") as out:
+                shutil.copyfileobj(response, out)
+            os.replace(tmp, dest)
+            print("downloaded %s" % rel)
+        except Exception as exc:
+            try:
+                os.remove(tmp)
+            except OSError:
+                pass
+            print("warning: could not download %s: %s" % (rel, exc), file=sys.stderr)
+
+    return shared
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -208,13 +266,19 @@ class Handler(BaseHTTPRequestHandler):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", required=True, help="directory containing the website")
-    parser.add_argument("--shared", required=True, help="cache with inc/ and img/ resources")
+    parser.add_argument("--shared", default="/tmp/cgvr-web-cache", help="cache with inc/ and img/ resources")
+    parser.add_argument("--remote", default=DEFAULT_REMOTE, help="server to download shared resources from")
+    parser.add_argument("--no-fetch", action="store_true", help="do not download missing shared resources")
     parser.add_argument("--bind", default="127.0.0.1")
     parser.add_argument("--port", type=int, default=8000)
     args = parser.parse_args()
 
+    shared = os.path.abspath(args.shared)
+    if not args.no_fetch:
+        shared = ensure_shared(shared, args.remote)
+
     server = ThreadingHTTPServer((args.bind, args.port), Handler)
-    server.ctx = {"root": os.path.abspath(args.root), "shared": os.path.abspath(args.shared)}
+    server.ctx = {"root": os.path.abspath(args.root), "shared": shared}
     print("Serving %s" % server.ctx["root"])
     print("Shared resources from %s" % server.ctx["shared"])
     print("Open http://%s:%d/" % (args.bind, args.port))

@@ -1,4 +1,4 @@
-{ lib, stdenvNoCC, makeWrapper, fish, python3, curl, coreutils }:
+{ lib, stdenvNoCC, makeWrapper, python3, cacert }:
 stdenvNoCC.mkDerivation {
   pname = "bachelor-thesis-website";
   version = "unstable";
@@ -15,9 +15,9 @@ stdenvNoCC.mkDerivation {
     mkdir -p $out/share/bachelor-thesis $out/bin
     cp -a ./. $out/share/bachelor-thesis/
 
-    makeWrapper ${fish}/bin/fish $out/bin/bachelor-thesis-serve \
-      --add-flags "$out/share/bachelor-thesis/serve.fish" \
-      --prefix PATH : ${lib.makeBinPath [ fish python3 curl coreutils ]}
+    makeWrapper ${python3}/bin/python3 $out/bin/bachelor-thesis-serve \
+      --set SSL_CERT_FILE ${cacert}/etc/ssl/certs/ca-bundle.crt \
+      --add-flags "$out/share/bachelor-thesis/tools/ssi_server.py --root $out/share/bachelor-thesis/src --shared /tmp/bachelor-thesis-cache"
 
     runHook postInstall
   '';

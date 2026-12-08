@@ -6,4 +6,4 @@ Bachelorarbeit von Maarten Behn.
 - **Presentation:** [PDF](presentation/presentation.pdf) 
 - **Video:** [trees_fast.mpg](presentation/trees_fast.mpg) · [dynamic_generation.mkv](presentation/dynamic_generation.mkv)
 - **Implementation:** [code/](code/)
-- **Website:** [web_site/src/index.shtml](web_site/src/index.shtml) (local preview: `cd web_site && ./serve.fish`)
+- **Website:** [web_site/src/index.shtml](web_site/src/index.shtml) (local preview: `nix run .#`)
