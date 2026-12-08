@@ -7,7 +7,7 @@
 
 set -l tools_dir (realpath (dirname (status --current-filename)))
 set -l dir (realpath "$tools_dir/..")
-set -l src "$dir/src"
+set -l src "$dir/src/assets"
 set -l out /tmp/opencode/cgvr-figures
 
 if not command -q typst

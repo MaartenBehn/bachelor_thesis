@@ -28,7 +28,7 @@
 </p>
 
 <div class="bashadow" style="float: right; clear: none; width: 60%; box-sizing: border-box; margin: 0 0 1em 1em;">
-	<a href="full.png"><img src="full.png" width="100%" /></a>
+	<a href="assets/full.png"><img src="assets/full.png" width="100%" /></a>
 </div>
 
 <p>
@@ -49,7 +49,7 @@
 <h2>Beschreibung</h2>
 
 <div class="bashadow" style="float: right; clear: none; width: 35%; box-sizing: border-box; margin: 0 0 1em 1em;">
-	<a href="template_changed.svg"><img src="template_changed.svg" width="100%" /></a>
+	<a href="assets/template_changed.svg"><img src="assets/template_changed.svg" width="100%" /></a>
 </div>
 
 <p>
@@ -80,7 +80,7 @@
 <h3>Abhängigkeits-Werte im Generator finden</h3>
 
 <div class="bashadow" style="float: right; clear: none; width: 50%; box-sizing: border-box; margin: 0 0 1em 1em;">
-	<a href="relative_schritte.svg"><img src="relative_schritte.svg" width="100%" /></a>
+	<a href="assets/relative_schritte.svg"><img src="assets/relative_schritte.svg" width="100%" /></a>
 </div>
 
 <p>
@@ -108,9 +108,9 @@
 
 <p style="text-align: center;">
     <video controls width="60%">
-       <source src="trees_fast.h265.mp4" type="video/mp4; codecs=h.265">
-       <source src="trees_fast.h264.mp4" type="video/mp4; codecs=h.264">
-       <source src="trees_fast.v9.webm" type="video/webm; codecs=vp9">
+       <source src="assets/trees_fast.h265.mp4" type="video/mp4; codecs=h.265">
+       <source src="assets/trees_fast.h264.mp4" type="video/mp4; codecs=h.264">
+       <source src="assets/trees_fast.v9.webm" type="video/webm; codecs=vp9">
        Your browser does not support the video tag.
     </video>
 </p>
@@ -134,7 +134,7 @@
 <h3>Benchmark Höhlen Beispiel</h3>
 
 <div class="bashadow" style="float: left; clear: none; width: 60%; box-sizing: border-box; margin: 0 1rem 1em 0;">
-	<a href="plot_cave.svg"><img src="plot_cave.svg" width="100%" /></a>
+	<a href="assets/plot_cave.svg"><img src="assets/plot_cave.svg" width="100%" /></a>
 </div>
 
 <p>
@@ -152,17 +152,17 @@
 
 <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: center; clear: both; margin: 0.6em 0;">
 	<div class="bashadow" style="float: none; flex: 0 0 60%; box-sizing: border-box; margin: 0; text-align: center;">
-		<a href="plot_cave_graph.svg"><img src="plot_cave_graph.svg" width="83%" style="display: inline-block; margin: 0 auto;" alt="Höhlen-Beispiel-Graph mit Knoten A, B, C" /></a>
+		<a href="assets/plot_cave_graph.svg"><img src="assets/plot_cave_graph.svg" width="83%" style="display: inline-block; margin: 0 auto;" alt="Höhlen-Beispiel-Graph mit Knoten A, B, C" /></a>
 	</div>
 	<div class="bashadow" style="float: none; flex: 0 0 40%; box-sizing: border-box; margin: 0; text-align: center;">
-		<a href="cave.png"><img src="cave.png" width="87%" style="display: inline-block; margin: 0 auto;" alt="Höhlen-Beispiel" /></a>
+		<a href="assets/cave.png"><img src="assets/cave.png" width="87%" style="display: inline-block; margin: 0 auto;" alt="Höhlen-Beispiel" /></a>
 	</div>
 </div>
 
 <h3>Benchmark Insel-Beispiel</h3>
 
 <div class="bashadow" style="float: left; clear: none; width: 60%; box-sizing: border-box; margin: 0 1rem 1em 0;">
-	<a href="plot_island.svg"><img src="plot_island.svg" width="100%" /></a>
+	<a href="assets/plot_island.svg"><img src="assets/plot_island.svg" width="100%" /></a>
 </div>
 
 <p>
@@ -181,10 +181,10 @@
 
 <div style="display: flex; flex-wrap: wrap; gap: 1em; align-items: center; justify-content: center; clear: both; margin: 0.6em 0;">
 	<div class="bashadow" style="float: none; flex: 1 1 57%; box-sizing: border-box; margin: 0; text-align: center;">
-		<a href="plot_island_graph.svg"><img src="plot_island_graph.svg" width="100%" style="display: inline-block; margin: 0 auto;" alt="Insel-Beispiel-Graph mit Knoten A, B, C, D" /></a>
+		<a href="assets/plot_island_graph.svg"><img src="assets/plot_island_graph.svg" width="100%" style="display: inline-block; margin: 0 auto;" alt="Insel-Beispiel-Graph mit Knoten A, B, C, D" /></a>
 	</div>
 	<div class="bashadow" style="float: none; flex: 1 1 33%; box-sizing: border-box; margin: 0; text-align: center;">
-		<a href="full.png"><img src="full.png" width="100%" style="display: inline-block; margin: 0 auto;" alt="Insel-Beispiel" /></a>
+		<a href="assets/full.png"><img src="assets/full.png" width="100%" style="display: inline-block; margin: 0 auto;" alt="Insel-Beispiel" /></a>
 	</div>
 </div>
 
@@ -192,7 +192,7 @@
 
 
 <div class="bashadow" style="float: right; clear: none; width: 60%; box-sizing: border-box; margin: 0 0 1em 1em;">
-	<a href="plot_overhead.svg"><img src="plot_overhead.svg" width="100%" /></a>
+	<a href="assets/plot_overhead.svg"><img src="assets/plot_overhead.svg" width="100%" /></a>
 </div>
 
 <p>
@@ -206,7 +206,7 @@
 
 <h2>Dateien</h2>
 <p>
-	Vollständige <a href="thesis.pdf">Bachelorarbeit</a> (deutsch)
+	Vollständige <a href="assets/thesis.pdf">Bachelorarbeit</a> (deutsch)
 </p>
 
 <!--#include virtual="/inc/div_license.shtml"-->
