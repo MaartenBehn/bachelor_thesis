@@ -6,4 +6,8 @@ Bachelorarbeit von Maarten Behn.
 - **Presentation:** [PDF](presentation/presentation.pdf) 
 - **Video:** [trees_fast.mpg](presentation/trees_fast.mpg) · [dynamic_generation.mkv](presentation/dynamic_generation.mkv)
 - **Implementation:** [code/](code/)
-- **Website:** [web_site/src/index.shtml](web_site/src/index.shtml) (local preview: `nix run .#`)
+- **Website:** [web_site/src/index.shtml](web_site/src/index.shtml) 
+run local dev preview: `nix run .#` or  
+```
+python3 ./web_site/tools/ssi_server.py --root ./web_site/src --shared /tmp/bachelor-thesis-cache
+``` 
