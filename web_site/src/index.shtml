@@ -1,0 +1,217 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<!--define title for horizontal menu -->
+<!--#set var="title" value="Finished Theses"-->
+<!--#set var="menutitle" value="Minimale Neuberechnung prozeduraler Welten"-->
+<!--#set var="PARENT_TITLE" value="Finished Theses"-->
+<!--#set var="PARENT_LINK" value="/theses/finishedtheses/"-->
+
+<head>
+	<!--#include virtual="/inc/div_head.shtml"-->
+</head>
+<body>
+<!--#include virtual="/inc/div_header.shtml"-->
+<!--#include virtual="/inc/div_menu.shtml"-->
+
+<!--content goes here-->
+<div id="content">
+
+<h1>Minimale Neuberechnung Abhängigkeits-Graph basierter Regeln zur prozeduralen Welten-Generation</h1>
+
+<p>
+	Prozedurale Generierung ist ein etabliertes Verfahren zur automatischen Erstellung komplexer virtueller
+	Welten, das insbesondere in der Spieleentwicklung, Simulation und Computergrafik Anwendung findet.
+	Dabei werden zunächst grobe Strukturen erzeugt, die anschließend schrittweise durch immer feinere Details
+	ergänzt werden. Wird der Generationsalgorithmus in irgendeiner Form angepasst, kann es vorkommen, dass eine
+	bereits erzeugte Welt nicht mehr dem aktuellen Stand des Algorithmus entspricht.
+</p>
+
+<div class="bashadow" style="float: right; clear: none; width: 60%; box-sizing: border-box; margin: 0 0 1em 1em;">
+	<a href="full.png"><img src="full.png" width="100%" /></a>
+</div>
+
+<p>
+	Die Rechenzeit eines prozeduralen Generationsalgorithmus steigt mit der Menge der erzeugten Details.
+	Insbesondere bei komplexen Algorithmen kann die vollständige Neugenerierung einer Welt sehr zeitaufwendig
+	sein. Dies stellt ein Problem dar, da Generationsalgorithmen in der Praxis häufig iterativ entwickelt und
+	angepasst werden. Lange Neugenerationszeiten können hier sehr stören.
+</p>
+
+<p>
+	Ziel dieser Arbeit ist es, zu untersuchen, inwieweit sich die Neugenerationszeit einer prozeduralen Welt
+	verkürzen lässt, wenn nur diejenigen Teile der Welt neu berechnet werden, die durch Änderungen am
+	Generationsalgorithmus ungültig geworden sind. Dafür wird ein System vorgestellt, welches einen
+	Generationsalgorithmus als Abhängigkeits-Graph darstellt und Zwischenergebnisse für diejenigen Teile des
+	Graphen wiederverwendet, die sich nicht geändert haben.
+</p>
+
+<h2>Beschreibung</h2>
+
+<div class="bashadow" style="float: right; clear: none; width: 35%; box-sizing: border-box; margin: 0 0 1em 1em;">
+	<a href="template_changed.svg"><img src="template_changed.svg" width="100%" /></a>
+</div>
+
+<p>
+	Viele bestehende Verfahren eignen sich nur eingeschränkt für gezielte Teilneuberechnungen. Noise-basierte
+	Generatoren sind in der Praxis weit verbreitet, haben aber den Nachteil, dass theoretisch jede Noise-Ebene
+	Einfluss auf jedes Ergebnis haben kann. KI-basierte Ansätze funktionieren wie eine Blackbox, sodass sich nach
+	einer Parameteränderung nicht ableiten lässt, welche Teile einer Welt noch gültig sind. Graph-Grammatiken
+	wie L-Systems besitzen zwar eine explizite Regelstruktur, jedoch fehlt eine Darstellung, welche Teile des
+	Ergebnisses von welchen Regeln abhängen. 
+</p>
+
+<p>
+	Das Generationssystem besteht aus drei Bestandteilen:
+</p>
+
+<ul>
+	<li>Der <b>grafische Editor</b>, mit dem ein Nutzer einen Abhängigkeits-Graphen erstellen und bearbeiten kann.</li>
+	<li>Das <b>Template</b>, eine Datenstruktur, die den Abhängigkeits-Graph sowie Anleitungen zur Zwischenspeicherung (Cache-Graph) enthält.</li>
+	<li>Der <b>Generator</b>, der das aktuelle Template mit dem neuen Template vergleicht und jene Bestandteile der Welt neu generiert, die nicht dem neuen Template entsprechen.</li>
+</ul>
+
+<p>
+	Wird das Template geändert, vergleicht der Generator altes und neues Template un e ed erkennt, welche Knoten
+	ungültig geworden sind. Nur die davon abhängigen Teile der Welt werden neu berechnet; alle übrigen
+	Zwischenergebnisse bleiben erhalten.
+</p>
+
+<h3>Abhängigkeits-Werte im Generator finden</h3>
+
+<div class="bashadow" style="float: right; clear: none; width: 50%; box-sizing: border-box; margin: 0 0 1em 1em;">
+	<a href="relative_schritte.svg"><img src="relative_schritte.svg" width="100%" /></a>
+</div>
+
+<p>
+	Um einen Knoten im Generator-Graph zu berechnen, benötigt man die Ergebnisse der Knoten, von denen dieser
+	abhängt. Eine vollständige Suche wäre innerhalb einer vertretbaren Laufzeit nicht möglich. Stattdessen wird
+	für jeden Cache-Knoten ein Erstellungsknoten im Template markiert. Die Wege zu den weiteren abhängigen
+	Knoten werden als Baum von relativen Schritten gespeichert. Ein relativer Schritt gibt an, ob man
+	ausgehend von einem Knoten aufwärts (zu einem Knoten, von dem er abhängt) oder abwärts (zu einem Knoten, der
+	von ihm abhängt) geht, und in welchen Nachbarn dabei gegangen werden soll.
+</p>
+
+<p>
+	Da diese relativen Schritte nur Knoten mit kleinerem Level verwenden und der Generator die Knoten in
+	aufsteigender Level-Reihenfolge erzeugt, ist sichergestellt, dass alle relativen Wege existieren. So kann der
+	Generator die benötigten Abhängigkeiten effizient im Template nachschlagen, anstatt den gesamten Weltgraph zu
+	durchsuchen.
+</p>
+
+<h3>Beispiel Video</h3>
+
+<p>
+  Im diesem Video wird gezeigt, wie der Editor genutzt werden kann um ein Template zu defineren. 
+  Im oberen Bereich wird die Welt live aktualisert. 
+</p>
+
+<p style="text-align: center;">
+    <video controls width="60%">
+       <source src="trees_fast.h265.mp4" type="video/mp4; codecs=h.265">
+       <source src="trees_fast.h264.mp4" type="video/mp4; codecs=h.264">
+       <source src="trees_fast.v9.webm" type="video/webm; codecs=vp9">
+       Your browser does not support the video tag.
+    </video>
+</p>
+
+<h2>Ergebnisse</h2>
+
+<p>
+	Die Evaluierung zeigt, dass minimale Neuberechnung für prozedurale Generierung grundsätzlich möglich ist.
+	Ein Generationsalgorithmus lässt sich als Abhängigkeits-Graph darstellen, und Zwischenergebnisse können
+	gezielt wiederverwendet werden. Ändert sich ein Teil des Algorithmus, müssen nur die betroffenen Knoten neu
+	berechnet werden.
+</p>
+
+<p>
+	Die Neuberechnung nach Änderung eines Knotens wird automatisiert durch 50 Iterationen aufgewärmt und danach
+	500-mal mit der Linux Time API gemessen. Die Verteilungsdichte der Messwerte wird als Violin Plot
+	dargestellt, der weiße Punkt ist der Median. Die Bandbreite zur Kerneldichte-Bestimmung wurde mit Scott's
+	Rule berechnet.
+</p>
+
+<h3>Benchmark Höhlen Beispiel</h3>
+
+<div class="bashadow" style="float: left; clear: none; width: 60%; box-sizing: border-box; margin: 0 1rem 1em 0;">
+	<a href="plot_cave.svg"><img src="plot_cave.svg" width="100%" /></a>
+</div>
+
+<p>
+	Knoten A ist das linke Disk-Volumen, das den Generationsbereich definiert; wird es geändert, muss die
+	gesamte Welt neu berechnet werden. Knoten B ist der Wegknoten, der die Höhlen-Tunnel definiert, hier werden
+	die Positionen der Tunnel-Kreuzungen wiederverwendet. Knoten C ist das Kugel-Volumen, aus dem die
+	Höhlen-Tunnel zusammengesetzt werden; hier können die Wege vollständig wiederverwendet werden. 
+</p>
+
+<p>
+  Die Neugenerationszeiten unterscheiden sich nicht stark und skalieren vor allem mit der Menge an Kreuzungen,
+	die direkt den Branch-Faktor beeinflusst. Ein Großteil der Zeit entfällt hier wahrscheinlich auf die
+	Erstellung des finalen Volumens.
+</p>
+
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: center; clear: both; margin: 0.6em 0;">
+	<div class="bashadow" style="float: none; flex: 0 0 60%; box-sizing: border-box; margin: 0; text-align: center;">
+		<a href="plot_cave_graph.svg"><img src="plot_cave_graph.svg" width="83%" style="display: inline-block; margin: 0 auto;" alt="Höhlen-Beispiel-Graph mit Knoten A, B, C" /></a>
+	</div>
+	<div class="bashadow" style="float: none; flex: 0 0 40%; box-sizing: border-box; margin: 0; text-align: center;">
+		<a href="cave.png"><img src="cave.png" width="87%" style="display: inline-block; margin: 0 auto;" alt="Höhlen-Beispiel" /></a>
+	</div>
+</div>
+
+<h3>Benchmark Insel-Beispiel</h3>
+
+<div class="bashadow" style="float: left; clear: none; width: 60%; box-sizing: border-box; margin: 0 1rem 1em 0;">
+	<a href="plot_island.svg"><img src="plot_island.svg" width="100%" /></a>
+</div>
+
+<p>
+	Knoten A ist das 2D-Box-Volumen, das den Generationsbereich definiert. Knoten B berechnet die Wege auf den
+	Inseln, wobei die Positionen der Inseln wiederverwendet werden. Knoten C ist das Disk-Volumen als Boden der
+	Inseln, Knoten D das Kugel-Volumen der Baumkronen.
+</p>
+
+<p>
+  Die Neuberechnungszeit fällt nicht linear ab: Änderungen,
+	bei denen Wege und Bäume neu berechnet werden müssen, benötigen im Durchschnitt etwa 17 ms bzw. 540 ms,
+	während Änderungen, die nur das finale Volumen betreffen, nur etwa 5 ms bzw. 230 ms benötigen. Daraus folgt,
+	dass die Berechnung von Wegen und Bäumen circa 12 ms bzw. 310 ms ausmacht und durch die Wiederverwendung der
+	zwischengespeicherten Daten vollständig entfällt.
+</p>
+
+<div style="display: flex; flex-wrap: wrap; gap: 1em; align-items: center; justify-content: center; clear: both; margin: 0.6em 0;">
+	<div class="bashadow" style="float: none; flex: 1 1 57%; box-sizing: border-box; margin: 0; text-align: center;">
+		<a href="plot_island_graph.svg"><img src="plot_island_graph.svg" width="100%" style="display: inline-block; margin: 0 auto;" alt="Insel-Beispiel-Graph mit Knoten A, B, C, D" /></a>
+	</div>
+	<div class="bashadow" style="float: none; flex: 1 1 33%; box-sizing: border-box; margin: 0; text-align: center;">
+		<a href="full.png"><img src="full.png" width="100%" style="display: inline-block; margin: 0 auto;" alt="Insel-Beispiel" /></a>
+	</div>
+</div>
+
+<h3>Overhead</h3>
+
+
+<div class="bashadow" style="float: right; clear: none; width: 60%; box-sizing: border-box; margin: 0 0 1em 1em;">
+	<a href="plot_overhead.svg"><img src="plot_overhead.svg" width="100%" /></a>
+</div>
+
+<p>
+	Da der Algorithmus als Graph interpretiert und nicht direkt als kompilierter Programmcode ausgeführt wird,
+	entsteht ein Overhead durch die Verwaltung der Graphstruktur und das rekursive Auflösen der Abhängigkeiten.
+	Eine Version ohne die Verwaltungslogik des Generator-Graphs zeigt kaum Laufzeitunterschied, da die
+	zwischengespeicherten Mengen ohnehin angelegt werden müssen. Eine direkt implementierte Version ohne
+	Abhängigkeits-Graph ist dagegen etwa 3- bis 6-mal schneller. Ursache sind die Allokation von Vektoren, viele
+	Switch-Statements für die polymorphe Natur des Graphen und die dadurch schwächere Compiler-Optimierung.
+</p>
+
+<h2>Dateien</h2>
+<p>
+	Vollständige <a href="thesis.pdf">Bachelorarbeit</a> (deutsch)
+</p>
+
+<!--#include virtual="/inc/div_license.shtml"-->
+</div>
+
+<!--#include virtual="/inc/div_footer.html"-->
+</body>
+</html>
